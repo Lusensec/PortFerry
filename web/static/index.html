@@ -38,6 +38,39 @@
   .toast.show{opacity:1;transform:none}
   .toast.err{border-left-color:var(--bad)}
   .mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--mut)}
+  /* 响应式：平板 */
+  @media (max-width:768px){
+    body{padding:14px}
+    .addbar{grid-template-columns:1fr 1fr}
+    .addbar>div:nth-child(3),.addbar>div:nth-child(4){grid-column:1/-1}
+    table{border:none;border-radius:0;overflow:visible}
+    thead{display:none}
+    tbody{display:block}
+    tbody tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:6px 4px}
+    tbody tr:nth-child(even){background:var(--card)}
+    tbody tr:hover{background:var(--card)}
+    tbody td{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);border-right:none;gap:12px}
+    tbody tr:last-child td:last-child{border-bottom:none}
+    td::before{content:attr(data-label);font-size:11px;color:var(--mut);margin-right:8px}
+    td[data-label="操作"]::before{content:"操作";color:var(--mut)}
+    .row-actions button{margin-right:0}
+    .toast{right:10px;left:10px;bottom:10px}
+  }
+  /* 响应式：手机 */
+  @media (max-width:480px){
+    body{padding:10px;font-size:13px}
+    h1{font-size:17px}
+    .sub{font-size:12px}
+    .stat{gap:8px}
+    .pill{min-width:calc(50% - 8px);padding:8px 12px}
+    .pill b{font-size:18px}
+    .addbar{grid-template-columns:1fr;padding:12px}
+    .addbar>div,.addbar>button{grid-column:1/-1}
+    .btn{padding:10px;font-size:14px}
+    .row-actions{flex-direction:column;gap:6px}
+    tbody td{padding:8px 10px}
+    td:first-child::before{margin-right:6px}
+  }
 </style>
 </head>
 <body>
@@ -98,12 +131,12 @@ async function refresh(){
     for(const r of rules.rules){
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td>${esc(r.name)}</td>
-        <td class="mono">${esc(r.listen)}</td>
-        <td class="mono">${esc(r.target)}</td>
-        <td>${r.enabled?'<span class="badge on">启用</span>':'<span class="badge off">停用</span>'}</td>
-        <td>${r.listening?'<span class="badge on">'+esc(r.sock||'')+'</span>':'<span class="badge off">未运行</span>'}</td>
-        <td class="row-actions">
+        <td data-label="名称">${esc(r.name)}</td>
+        <td data-label="监听" class="mono">${esc(r.listen)}</td>
+        <td data-label="目标" class="mono">${esc(r.target)}</td>
+        <td data-label="状态">${r.enabled?'<span class="badge on">启用</span>':'<span class="badge off">停用</span>'}</td>
+        <td data-label="运行">${r.listening?'<span class="badge on">'+esc(r.sock||'')+'</span>':'<span class="badge off">未运行</span>'}</td>
+        <td data-label="操作" class="row-actions">
           <button class="btn sm ghost" onclick="toggleRule('${r.id}',${!r.enabled})">${r.enabled?'停用':'启用'}</button>
           <button class="btn sm danger" onclick="delRule('${r.id}')">删除</button>
         </td>`;
